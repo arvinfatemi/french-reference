@@ -5,8 +5,7 @@
 <style>
 :root{
   --ink:#23201c; --paper:#fbfaf7; --line:#e2ddd2; --soft:#f1eee6;
-  --stem:#0b6e6e; --end:#c0392b; --aux:#6b4fa0; --dim:#8a8377;
-  --chip:#efece4; --warn:#9a6b00; --ca:#1f5fa8;
+  --stem:#0b6e6e; --dim:#8a8377; --chip:#efece4; --ext:#6b4fa0;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);
@@ -17,83 +16,73 @@ h1{font-size:30px;margin:0 0 4px;letter-spacing:-.02em}
 .sub{color:var(--dim);margin:0}
 h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);
   margin:34px 0 10px;font-weight:700}
-a.card{display:block;text-decoration:none;color:inherit;background:#fff;
+.card{display:block;text-decoration:none;color:inherit;background:#fff;
   border:1px solid var(--line);border-radius:9px;padding:13px 16px;margin-bottom:9px;
   transition:border-color .12s,transform .12s}
 a.card:hover{border-color:var(--stem);transform:translateX(2px)}
+.card.static{background:var(--soft)}
 .num{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;
   background:var(--chip);border:1px solid var(--line);border-radius:99px;
   padding:2px 9px;margin-right:9px;color:var(--dim)}
 .t{font-weight:650;font-size:15.5px}
 .d{color:var(--dim);font-size:13.5px;margin-top:3px}
 .tag{font-size:11px;border-radius:4px;padding:1px 6px;margin-left:6px;
-  border:1px solid var(--line);color:var(--dim)}
-.co{color:var(--ca);border-color:#c9dcf2}
-.eo{color:var(--end);border-color:#f0cfc9}
-.gr{color:var(--aux);border-color:#ddd0ef}
+  border:1px solid var(--line);color:var(--dim);white-space:nowrap}
+.tag.ext{color:var(--ext);border-color:#ddd0ef}
+a.alt{display:block;font-size:12.5px;color:var(--dim);margin:-4px 0 12px 16px}
 footer{margin-top:52px;padding-top:16px;border-top:1px solid var(--line);
   color:var(--dim);font-size:13px}
+footer a{color:inherit}
 </style></head><body><div class="wrap">
 
 <header class="hero">
   <h1>French Reference Library 🇫🇷</h1>
-  <p class="sub">TEF Canada preparation · companion to the Notion Reference Library</p>
+  <p class="sub">TEF Canada retake · everything in one place. A tag shows where a card opens; no tag means this site.</p>
 </header>
 
-<h2>Grammar &amp; verbs</h2>
-<a class="card" href="01_French_Tenses_Reference.html">
-  <span class="num">01</span><span class="t">Tenses Reference — Stem + Ending</span><span class="tag gr">Grammar</span>
-  <div class="d">Four stems, the borrowing map, every tense split into stem and ending, the plural-mutation taxonomy.</div></a>
-<a class="card" href="02_Master_Comparison_Tables.html">
-  <span class="num">02</span><span class="t">Master Comparison Tables</span><span class="tag gr">Grammar</span>
-  <div class="d">Every tense side by side for spotting differences.</div></a>
-<a class="card" href="03_Irregular_Verbs.html">
-  <span class="num">03</span><span class="t">10 Essential Irregular Verbs</span><span class="tag gr">Grammar</span>
-  <div class="d">Full cards for the ten highest-frequency irregulars, plus the loose-family mutation table.</div></a>
-<a class="card" href="07_Tense_Shifts_Reference.html">
-  <span class="num">07</span><span class="t">Tense Shifts — Discours indirect &amp; si-clauses</span><span class="tag gr">Grammar</span>
-  <div class="d">Backshift table, the three si-pairs and their cousins, depuis, the subjonctif anti-shift, EN→FR traps.</div></a>
-<a class="card" href="15_Word_Order_Lab.html">
-  <span class="num">15</span><span class="t">Word Order Lab</span><span class="tag gr">Grammar</span>
-  <div class="d">Stack pronouns, two verbs, compound tense, negation, se-verbs and questions; watch each word move. Build-it drill at 2–4 layers.</div></a>
-<a class="card" href="Carte_de_revision.html">
-  <span class="num">R1</span><span class="t">Carte de révision — grammar roadmap</span><span class="tag gr">Grammar</span>
-  <div class="d">33 topic stations on 8 lines across Easy French, Practice Makes Perfect and Grammaire progressive, with a lead book per station.</div></a>
-
-<h2>Exam skills</h2>
-<a class="card" href="05_TEF_Listening_Chunk_Banks.html">
-  <span class="num">05</span><span class="t">CO — Opening Frames &amp; Genre Schemas</span><span class="tag co">Listening</span>
-  <div class="d">Ten genre cards, 3-second acoustic ID, slot sequences, re-entry protocol. Targets the opening-seconds collapse.</div></a>
-<a class="card" href="04_TEF_Expression_Orale_Section_A.html">
-  <span class="num">04</span><span class="t">EO Section A — Obtenir des renseignements</span><span class="tag eo">Speaking</span>
-  <div class="d">Ten universal categories, five question forms, the relance toolkit, five ad-type banks, two worked runs.</div></a>
-<a class="card" href="06_Production_Inventory.html">
-  <span class="num">06</span><span class="t">Production Inventory — EE &amp; EO</span><span class="tag eo">Writing + Speaking</span>
-  <div class="d">55 structural moves, 12 CORE for the active set, SUBJ flags, trap pairs. Minimum 4 per EE piece, 3 per EO recording.</div></a>
-<a class="card" href="12_TEF_CE_Companion.html">
-  <span class="num">12</span><span class="t">CE Companion — Livre d’entraînement</span><span class="tag co">Reading</span>
-  <div class="d">Parts A–G and the 40-question test blanc with worked answers, trap categories, vocabulary, online question banks and reading sources.</div></a>
-<a class="card" href="14_Carnet_CE_PrepMyTEF.html">
-  <span class="num">14</span><span class="t">Carnet CE PrepMyTEF</span><span class="tag co">Reading</span>
-  <div class="d">175 expressions, structures, traps and words from PrepMyFuture CE units 1–5: learn cards, spaced review, three practice modes.</div></a>
-<a class="card" href="https://claude.ai/code/artifact/f0e5c765-7be5-405a-a3e9-6b339059c64a">
-  <span class="num">13</span><span class="t">EE Section B Toolkit</span><span class="tag eo">Writing</span>
-  <div class="d">Opens as a Claude artifact, because it saves your templates, theme notes and practice letters there.</div></a>
-
-<h2>Vocabulary — interactive</h2>
-<a class="card" href="Lexique_TEF_A2-B2_Vol1.html">
-  <span class="num">V1</span><span class="t">Lexique TEF · Volume 1 — Socle</span>
-  <div class="d">Lessons 1–12. A2–B2 thematic domains. Level filter, English blur, corrigés toggle.</div></a>
-<a class="card" href="Lexique_TEF_A2-B2_Vol2.html">
-  <span class="num">V2</span><span class="t">Lexique TEF · Volume 2 — Extension</span>
-  <div class="d">Lessons 13–24, including Québécois oral register (recognition only) and Canadian procedures.</div></a>
-<a class="card" href="Lexique_TEF_A2-B2_Vol3.html">
-  <span class="num">V3</span><span class="t">Lexique TEF · Volume 3 — Outillage</span>
-  <div class="d">Lessons 25–36. Production tooling: périphrase, floor-holding, nominalization, formal register.</div></a>
+<h2>Start here</h2>
+<a class="card" href="https://app.notion.com/p/8d3b81d782b9414b86a2d23f354176a7"><span class="num">Q</span><span class="t">Carnet de questions</span><span class="tag ext">Notion</span><div class="d">Every answer from our chats, one page per topic.</div></a>
+<a class="card" href="https://claude.ai/artifact/Ash1Vb1WcH8ofCc6Qi1kCy"><span class="num">P3</span><span class="t">TEF Retake Plan — March 2027</span><span class="tag ext">Claude doc</span><div class="d">The current plan: one fixed week, one theme per week, the Noji feed rules and the structures card. Checkpoint Feb 6–7.</div></a>
+<div class="card static"><span class="num">D2</span><span class="t">Noji — Produce deck (EN → FR)</span><span class="tag ext">Noji app</span><div class="d">In your Noji app. English cue with a hint → French chunk. Weekly sets add to it; the master list is in the French Learning project.</div></div>
+<div class="card static"><span class="num">D3</span><span class="t">Noji — Recognise deck (FR → EN)</span><span class="tag ext">Noji app</span><div class="d">In your Noji app. Words you need to understand in CO and CE; the master list is in the French Learning project.</div></div>
+<h2>Speaking (EO)</h2>
+<a class="card" href="04_TEF_Expression_Orale_Section_A.html"><span class="num">04</span><span class="t">EO Section A — Obtenir des renseignements</span><div class="d">Ten universal categories, five question forms, the relance toolkit, five ad-type banks, two worked runs.</div></a>
+<a class="card" href="https://claude.ai/artifact/P5aEeGM4SWhuNL1AunwjRj"><span class="num">18</span><span class="t">EO Section A — La grille à questions</span><span class="tag ext">Claude doc</span><div class="d">The 88 ads from your EO book in seven families, nine question dimensions, a follow-up engine and a price-question bank.</div></a>
+<a class="card" href="https://claude.ai/artifact/9crPZQzdZiH79jsTuDrT61"><span class="num">19</span><span class="t">EO Section B — Objections et réponses</span><span class="tag ext">Claude doc</span><div class="d">168 objections in twelve families, ten all-purpose answer moves, and how to hold ten minutes.</div></a>
+<a class="card" href="https://claude.ai/artifact/Q4szBpW3LijgyhJpT7JLv2"><span class="num">21</span><span class="t">Phrase Bank — EO &amp; EE</span><span class="tag ext">Claude doc</span><div class="d">Formal and informal chunks from your &#x27;how do I say X&#x27; questions: facilities, frequency, reassurance, selling benefits, connectors.</div></a>
+<h2>Writing (EE)</h2>
+<a class="card" href="https://app.notion.com/p/3bcfc87fb75a81348f78cd74822e7de9"><span class="num">08</span><span class="t">EE Section A — Fait divers</span><span class="tag ext">Notion</span><div class="d">Narrative position, the headline tense trap, five tense slots, 25-minute plan, chunk bank, worked models, self-check.</div></a>
+<a class="card" href="https://claude.ai/artifact/RDVMKpf6PD7NNmigw8wn3H"><span class="num">16</span><span class="t">Atelier fait divers</span><span class="tag ext">Claude page, saves your work</span><div class="d">Builds a Section A article step by step as you answer, marking the words that change between past and present versions.</div></a>
+<a class="card" href="https://claude.ai/artifact/8xpWNs2P2LohEyjCCkEnuy"><span class="num">17</span><span class="t">EE — Modèles à mémoriser (A + B)</span><span class="tag ext">Claude doc</span><div class="d">Section A: two templates with past and present versions and switches. Section B: one letter with fill-in modules.</div></a>
+<a class="card" href="https://claude.ai/artifact/WkL7FsWjtZzCxxRaXjCGg1"><span class="num">13</span><span class="t">EE Section B Toolkit</span><span class="tag ext">Claude page, saves your work</span><div class="d">Five letter templates with B2 targets and B1 fallbacks, recall drills, theme notes and logged practice letters, saved in the page.</div></a>
+<a class="card" href="06_Production_Inventory.html"><span class="num">06</span><span class="t">Production Inventory — EE &amp; EO</span><div class="d">55 structural moves, 12 CORE for the active set, SUBJ flags, trap pairs.</div></a>
+<a class="card" href="https://claude.ai/artifact/9egf38XpxzYQyEzmpTzvoa"><span class="num">20</span><span class="t">Vocabulaire TEF — EE B + EO</span><span class="tag ext">Claude doc</span><div class="d">Strong verbs, word upgrades, nine theme banks, nuance expressions, EO ad vocabulary, Québec forms, false friends.</div></a>
+<h2>Listening (CO)</h2>
+<a class="card" href="05_TEF_Listening_Chunk_Banks.html"><span class="num">05</span><span class="t">CO — Opening Frames &amp; Genre Schemas</span><div class="d">Ten genre cards, 3-second acoustic ID, slot sequences, re-entry protocol.</div></a>
+<h2>Reading (CE)</h2>
+<a class="card" href="12_TEF_CE_Companion.html"><span class="num">12</span><span class="t">CE Companion — Livre d’entraînement</span><div class="d">Parts A–G and the 40-question test blanc with worked answers, trap categories, vocabulary and reading sources.</div></a>
+<a class="card" href="https://claude.ai/artifact/4sGPm5fh4B5fmBkdDqF4Pi"><span class="num">14</span><span class="t">Carnet CE PrepMyTEF</span><span class="tag ext">Claude page, saves your work</span><div class="d">175 expressions, structures, traps and words from PrepMyFuture CE units 1–5: learn cards, spaced review, three practice modes.</div></a>
+<a class="alt" href="14_Carnet_CE_PrepMyTEF.html">Copy on this site, without saved progress →</a>
+<h2>Grammar</h2>
+<a class="card" href="01_French_Tenses_Reference.html"><span class="num">01</span><span class="t">Tenses Reference — Stem + Ending</span><div class="d">Four stems, the borrowing map, every tense split into stem and ending, the plural-mutation taxonomy.</div></a>
+<a class="card" href="02_Master_Comparison_Tables.html"><span class="num">02</span><span class="t">Master Comparison Tables</span><div class="d">Every tense side by side for spotting differences.</div></a>
+<a class="card" href="03_Irregular_Verbs.html"><span class="num">03</span><span class="t">10 Essential Irregular Verbs</span><div class="d">Full cards for the ten highest-frequency irregulars, plus the loose-family mutation table.</div></a>
+<a class="card" href="07_Tense_Shifts_Reference.html"><span class="num">07</span><span class="t">Tense Shifts — Discours indirect &amp; si-clauses</span><div class="d">Backshift table, the three si-pairs and their cousins, depuis, the subjonctif anti-shift, EN→FR traps.</div></a>
+<a class="card" href="15_Word_Order_Lab.html"><span class="num">15</span><span class="t">Word Order Lab</span><div class="d">Stack pronouns, two verbs, compound tense, negation, se-verbs and questions; watch each word move.</div></a>
+<a class="card" href="Carte_de_revision.html"><span class="num">R1</span><span class="t">Carte de révision — grammar roadmap</span><div class="d">33 topic stations on 8 lines across Easy French, Practice Makes Perfect and Grammaire progressive.</div></a>
+<a class="card" href="https://claude.ai/artifact/LCX1ywvAeeDZa5BGujo2bN"><span class="num">R2</span><span class="t">Faire, mettre &amp; co. — les verbes-outils</span><span class="tag ext">Claude doc</span><div class="d">Light-verb locutions, causative faire, the mise/prise/remise nouns, Canadian variants, TEF chunks and drills.</div></a>
+<a class="card" href="https://claude.ai/artifact/Gechmw1bwcuje2bKrCPjqW"><span class="num">R3</span><span class="t">French Negation Library</span><span class="tag ext">Claude doc</span><div class="d">Negation forms, placement and articles.</div></a>
+<h2>Vocabulary</h2>
+<a class="card" href="Lexique_TEF_A2-B2_Vol1.html"><span class="num">V1</span><span class="t">Lexique TEF · Volume 1 — Socle</span><div class="d">Lessons 1–12. A2–B2 thematic domains. Level filter, English blur, corrigés toggle.</div></a>
+<a class="card" href="Lexique_TEF_A2-B2_Vol2.html"><span class="num">V2</span><span class="t">Lexique TEF · Volume 2 — Extension</span><div class="d">Lessons 13–24, including Québécois oral register (recognition only) and Canadian procedures.</div></a>
+<a class="card" href="Lexique_TEF_A2-B2_Vol3.html"><span class="num">V3</span><span class="t">Lexique TEF · Volume 3 — Outillage</span><div class="d">Lessons 25–36. Production tooling: périphrase, floor-holding, nominalization, formal register.</div></a>
+<h2>Reports</h2>
+<a class="card" href="https://claude.ai/artifact/XgKVZupVD7gEExfyfSpK3H"><span class="num">M1</span><span class="t">Mock 1 — CO and CE report</span><span class="tag ext">Claude doc</span><div class="d">B1/B2 thresholds and the analysis of your first PrepMyFuture mock.</div></a>
 
 <footer>
-  Canadian French variants marked 🇨🇦 throughout · literary forms marked 📚 recognition-only.<br>
-  Index and status tracked in the Notion Reference Library.
+  28 live items, built from the <a href="https://app.notion.com/p/c87c70a9b9634fbc8291015943c7d1f3">Notion Reference Library</a>, which also lists retired and superseded items.
+  Hub: <a href="https://app.notion.com/p/35bfc87fb75a819eb5b0c444cac340bc">French Studies on Notion</a>.<br>
+  Canadian French variants marked 🇨🇦 · literary forms marked 📚 recognition-only.
 </footer>
 
 </div></body></html>
