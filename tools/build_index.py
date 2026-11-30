@@ -63,13 +63,18 @@ CARDS = {
     "V3": ("Lexique TEF · Volume 3 — Outillage", "Lessons 25–36. Production tooling: périphrase, floor-holding, nominalization, formal register."),
     "M1": ("Mock 1 — CO and CE report", "B1/B2 thresholds and the analysis of your first PrepMyFuture mock."),
 }
-# Claude links that are docs (the rest are interactive pages).
+# Claude links that are docs (the rest are interactive pages). Rows added later are
+# recognised by Notes starting with "Claude Doc".
 CLAUDE_DOCS = {"R2", "R3", "M1", "17", "18", "19", "20", "21", "P2", "P3"}
+# Claude pages that keep your progress or entries in the page itself.
+SAVES_WORK = {"13", "14", "16"}
+NOTE_PREFIX = re.compile(r"^Claude (Doc|page)\b[^.]*\.\s*", re.I)
 # A second link for Claude pages that also have a copy on this site.
 SITE_COPY = {"14": "14_Carnet_CE_PrepMyTEF.html"}
 
 
-def where(no, url):
+def where(row):
+    no, url = row["No."], row.get("Live URL")
     if not url:
         return ("Noji app" if no.startswith("D") else "", None)
     if "github.io/french-reference/" in url:
@@ -77,12 +82,14 @@ def where(no, url):
     if "notion.com" in url or "notion.so" in url:
         return ("Notion", url)
     if "claude.ai" in url:
-        return ("Claude doc" if no in CLAUDE_DOCS else "Claude page, saves your work", url)
+        if no in CLAUDE_DOCS or (row.get("Notes") or "").startswith("Claude Doc"):
+            return ("Claude doc", url)
+        return ("Claude page, saves your work" if no in SAVES_WORK else "Claude page", url)
     return ("", url)
 
 
 def first_sentence(text):
-    text = (text or "").strip()
+    text = NOTE_PREFIX.sub("", (text or "").strip())
     m = re.match(r"(.+?[.!?])(\s|$)", text)
     return m.group(1) if m else text
 
@@ -90,7 +97,7 @@ def first_sentence(text):
 def card(row):
     no = row["No."]
     title, blurb = CARDS.get(no, (re.sub(r"^\S+\s+·\s+", "", row["Name"]), first_sentence(row.get("Notes"))))
-    tag, href = where(no, row.get("Live URL"))
+    tag, href = where(row)
     e = html.escape
     tag_html = f'<span class="tag {"ext" if tag else ""}">{e(tag)}</span>' if tag else ""
     inner = (f'<span class="num">{e(no)}</span><span class="t">{e(title)}</span>{tag_html}'
