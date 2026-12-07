@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>10 · Article Decision Reference</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Zilla+Slab:wght@500;600;700&display=swap">
+<style>
+/* Slab = French text; Plex Sans = interface; Plex Mono = labels.
+   Colour families: blue = contracted article (du/des/au), amber = bare de, green = full article, red = traps. */
+:root{
+  --bg:#f1f3f7;--surface:#fff;--sunk:#e7ebf1;--ink:#161e2b;--ink-2:#465165;--ink-3:#6f798d;--line:#d7dce5;
+  --focus:#2b6be0;--ok:#1b7a4d;--ok-bg:#ddf2e6;--ng:#c8323c;--ng-bg:#fde5e6;
+  --blue:#2b6be0;--blue-bg:#e3edfd;--amber:#a8700a;--amber-bg:#faf0d5;--green:#3f8526;--green-bg:#e6f3dc;--violet:#7c4dd6;--violet-bg:#efe8fc;
+  --slab:"Zilla Slab",Rockwell,Georgia,serif;--ui:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0f131a;--surface:#171c25;--sunk:#1f2531;--ink:#e7eaf1;--ink-2:#aab3c4;--ink-3:#848da0;--line:#2a313e;
+  --focus:#7aa7ff;--ok:#5fcf93;--ok-bg:#15301f;--ng:#f0737b;--ng-bg:#3d1a1e;
+  --blue:#72a2f7;--blue-bg:#18294a;--amber:#e7b14b;--amber-bg:#3a2c0f;--green:#85cb62;--green-bg:#1a3217;--violet:#a888f2;--violet-bg:#2a2043;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--ui);-webkit-font-smoothing:antialiased}
+.app{max-width:980px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left)) 64px}
+.fr{font-family:var(--slab);font-size:1.06em}
+header{padding:24px 0 8px}
+.eyebrow{font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+h1{font:700 30px/1.15 var(--slab);margin:8px 0 6px}
+.lede{color:var(--ink-2);max-width:70ch;margin:0}
+nav.tabs{display:flex;gap:6px;margin:18px 0 18px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5;border-bottom:1px solid var(--line)}
+nav.tabs button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 16px;cursor:pointer;font:500 14px var(--ui);color:var(--ink)}
+nav.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+section.panel[hidden]{display:none}
+h2{font:700 22px/1.2 var(--slab);margin:30px 0 10px}
+h3{font:600 17px/1.25 var(--slab);margin:0 0 6px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0}
+.card.key{border-left:5px solid var(--blue)}
+.num{display:inline-block;font:500 12px/1 var(--mono);padding:4px 7px;border-radius:6px;background:var(--sunk);color:var(--ink-2);margin-right:8px;vertical-align:2px}
+.new{font:500 10px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;background:var(--violet-bg);color:var(--violet);padding:3px 6px;border-radius:5px;margin-left:6px;vertical-align:3px}
+.rule{color:var(--ink-2);margin:6px 0 0}
+ul.ex{list-style:none;padding:0;margin:8px 0}
+ul.ex li{padding:4px 0;font-family:var(--slab);font-size:16px}
+ul.ex li .gl{font:13px var(--ui);color:var(--ink-3);margin-left:6px}
+.c{color:var(--blue);font-weight:700}.b{color:var(--amber);font-weight:700}.f{color:var(--green);font-weight:700}.x{color:var(--ng);font-weight:700;text-decoration:line-through}
+.trap{background:var(--ng-bg);border-radius:8px;padding:8px 12px;margin-top:8px;font-size:14px}
+.tip{background:var(--blue-bg);border-radius:8px;padding:8px 12px;margin-top:8px;font-size:14px}
+.ca{font-size:14px;color:var(--ink-2);margin-top:6px}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+td.fr{font-size:15px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:8px 0}
+.steps>li{counter-increment:s;position:relative;padding:8px 0 8px 40px;border-bottom:1px dashed var(--line)}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:8px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);font:600 13px/26px var(--mono);text-align:center}
+.legend span{display:inline-block;margin-right:14px;font-size:13px}
+/* drill */
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:6px 0 14px}
+.bar label{font-size:14px;color:var(--ink-2);display:flex;gap:6px;align-items:center}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:8px 14px;cursor:pointer;font:500 14px var(--ui);color:var(--ink)}
+.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.q{font:500 22px/1.5 var(--slab);margin:6px 0 14px}
+.q .slot{display:inline-block;min-width:70px;border-bottom:2px solid var(--ink-3);text-align:center;padding:0 4px;color:var(--blue)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input.ans{font:500 18px var(--slab);padding:8px 10px;border:1px solid var(--line);border-radius:8px;width:150px;background:var(--surface);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 11px;cursor:pointer;font:14px var(--slab);color:var(--ink)}
+.fam{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px;margin:6px 0 12px}
+.fam button{text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:8px 10px;cursor:pointer;font:13px var(--ui);color:var(--ink)}
+.fam button.sel{outline:2px solid var(--focus)}
+.fam button.right{background:var(--ok-bg);border-color:var(--ok)}
+.fam button.wrong{background:var(--ng-bg);border-color:var(--ng)}
+.fb{border-radius:10px;padding:12px 14px;margin-top:12px}
+.fb.ok{background:var(--ok-bg)}.fb.no{background:var(--ng-bg)}
+.fb .why{margin-top:4px;color:var(--ink-2);font-size:14px}
+.prog{font:500 12px var(--mono);color:var(--ink-3)}
+.stats td.n{text-align:right;font-family:var(--mono)}
+.meter{height:8px;background:var(--sunk);border-radius:4px;overflow:hidden;min-width:80px}
+.meter i{display:block;height:100%;background:var(--ok)}
+.meter i.lo{background:var(--ng)}.meter i.mid{background:var(--amber)}
+textarea{width:100%;min-height:120px;font:13px var(--mono);border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--surface);color:var(--ink)}
+footer{margin-top:40px;color:var(--ink-3);font-size:13px}
+a{color:var(--blue)}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="eyebrow">Référence 10 · Grammaire · EE &amp; EO</div>
+  <h1>Article Decision Reference</h1>
+  <p class="lede">The rules are not the problem. Picking which rule applies in the moment is. So this page starts with three triage questions, then gives each pattern as model sentences you can copy. The drill mixes all patterns and never tells you which one is being tested.</p>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button role="tab" aria-selected="true" data-tab="ref">Référence</button>
+  <button role="tab" aria-selected="false" data-tab="drill">Entraînement</button>
+  <button role="tab" aria-selected="false" data-tab="log">Bilan</button>
+</nav>
+
+<!-- ===================== REFERENCE ===================== -->
+<section class="panel" id="ref">
+
+<div class="legend"><span class="c">du / des / au</span> contracted article <span class="b">de / d'</span> bare de <span class="f">le / un / de la</span> full article <span class="x">faux</span> wrong</div>
+
+<h2>Le triage : trois questions, dans l'ordre</h2>
+<div class="card key">
+<ol class="steps">
+<li><b>Is there a <span class="fr">de</span> (or <span class="fr">à</span>) just before the slot?</b> Then go to <a href="#b11">11 · the de-finder</a> first. Most of your errors live here: <span class="fr">le montant <span class="c">du</span> loyer</span>, <span class="fr">besoin <span class="b">d'</span>argent</span>, <span class="fr">pleine <span class="b">de</span> touristes</span>.</li>
+<li><b>Is the verb negative?</b> <span class="fr">pas / plus / jamais</span> + un/une/du/des becomes <span class="b">de</span>, except after <span class="fr">être</span>, and <span class="fr">le/la/les</span> never change. → <a href="#b2">2</a>, <a href="#b3">3</a>.</li>
+<li><b>Otherwise, the basic fork.</b> The whole category or a known one → <span class="f">le</span>. One countable item → <span class="f">un</span>. Some of a mass → <span class="f">du / de la</span>. → <a href="#b1">1</a>.</li>
+</ol>
+<div class="tip"><b>Gender first.</b> Before any reasoning, check the noun's gender. A lot of du / de la and un / une errors are really gender errors: <span class="fr"><span class="x">du</span> chaleur → de la chaleur</span>, <span class="fr"><span class="x">un</span> fenêtre → une fenêtre</span>, <span class="fr"><span class="x">un</span> collection → une collection</span>.</div>
+</div>
+
+<h2 id="b11">11 · Le détecteur de <span class="fr">de</span> <span class="new">nouveau · déc. 2026</span></h2>
+<div class="card key">
+<p class="rule"><span class="fr">de</span> does three different jobs. When a <span class="fr">de</span> comes before the noun, decide which job it is doing, then use the table. A handy check is to put the phrase into English.</p>
+<table>
+<tr><th>The <span class="fr">de</span> means…</th><th>English test</th><th>What you write</th><th>Models</th></tr>
+<tr><td><b>A · "of the" + a specific thing</b><br>preposition <span class="fr">de</span> + <span class="fr">le/la/les</span></td><td>"of <u>the</u> rent", "about <u>the</u> neighbours", "near <u>the</u> station"</td><td><span class="c">du</span> · <span class="f">de la</span> · <span class="f">de l'</span> · <span class="c">des</span><br>(de + le = du, de + les = des)</td><td class="fr">le montant <span class="c">du</span> loyer<br>la date <span class="f">de la</span> visite<br>le propriétaire <span class="f">de l'</span>appartement<br>près <span class="f">de la</span> gare · parler <span class="c">des</span> voisins</td></tr>
+<tr><td><b>B · "of some / of any"</b><br>preposition <span class="fr">de</span> + a partitive or <span class="fr">des</span></td><td>"need <u>(some)</u> money", "full of <u>(some)</u> tourists"</td><td><span class="b">de / d'</span><br>The preposition swallows the article: <span class="x">de du</span>, <span class="x">de des</span> don't exist.</td><td class="fr">j'ai besoin <span class="b">d'</span>argent<br>nous manquons <span class="b">de</span> temps<br>une rue pleine <span class="b">de</span> touristes<br>entouré <span class="b">d'</span>arbres</td></tr>
+<tr><td><b>C · "-type", a label</b><br>noun + <span class="fr">de</span> + noun naming a kind</td><td>"a <u>rental</u> contract", "a <u>French</u> teacher" (noun used like an adjective)</td><td><span class="b">de</span>, no article</td><td class="fr">un contrat <span class="b">de</span> location<br>une salle <span class="b">de</span> bain<br>un professeur <span class="b">de</span> français<br>une carte <span class="b">de</span> crédit</td></tr>
+</table>
+<h3>Contrast pairs: same words, different jobs</h3>
+<ul class="ex">
+<li>J'ai besoin <span class="b">d'</span>argent. <span class="gl">some money (B)</span></li>
+<li>J'ai besoin <span class="f">de l'</span>argent que je t'ai prêté. <span class="gl">the money I lent you (A)</span></li>
+<li>Il parle <span class="b">de</span> problèmes. <span class="gl">problems in general (B)</span> / Il parle <span class="c">des</span> problèmes <span class="c">du</span> quartier. <span class="gl">the neighbourhood's problems (A)</span></li>
+<li>un contrat <span class="b">de</span> location <span class="gl">a kind of contract (C)</span> / la durée <span class="c">du</span> contrat <span class="gl">the length of this contract (A)</span></li>
+<li>le prix <span class="b">d'</span>un studio <span class="gl">any studio (de + un stays)</span> / le prix <span class="c">du</span> studio <span class="gl">this studio</span></li>
+</ul>
+<div class="trap"><b>Your error, 7 Dec:</b> <span class="fr">le montant <span class="x">de</span> loyer</span>. You heard "amount of rent" and reached for bare <span class="fr">de</span> (job B or C). But the ad is about one specific rent, "<u>the</u> amount of <u>the</u> rent", so it's job A: <span class="fr">de + le loyer → <span class="c">du</span> loyer</span>. Same in <span class="fr">le premier <span class="c">du</span> mois</span>, <span class="fr">les charges <span class="f">de l'</span>immeuble</span>, <span class="fr">la fin <span class="c">du</span> bail</span>.</div>
+<div class="tip"><b>Fast check:</b> if the noun after <span class="fr">de</span> would have <span class="fr">le/la/les</span> on its own (<span class="fr">le loyer, la visite, les voisins</span>), keep that article and contract it. If it would have <span class="fr">du/des/un peu de</span> on its own (<span class="fr">de l'argent, des touristes</span>), drop it and write <span class="b">de</span>.</div>
+</div>
+
+<h2>Les motifs</h2>
+
+<div class="card" id="b0"><h3><span class="num">0</span>The first triage question</h3>
+<p class="rule">Am I talking about a substance or a category in general, or about one countable thing? Countability depends on the use, not on the word.</p>
+<ul class="ex"><li>Je bois <span class="f">du</span> café. <span class="gl">the substance</span></li><li>Je prends <span class="f">un</span> café. <span class="gl">one cup</span></li><li>J'aime <span class="f">le</span> café. <span class="gl">coffee as a category</span></li></ul></div>
+
+<div class="card" id="b1"><h3><span class="num">1</span>The basic fork: le · un · du</h3>
+<table><tr><th>Article</th><th>When</th><th>Models</th></tr>
+<tr><td class="fr f">le / la / les</td><td>specific or already known; or the whole category, especially after <span class="fr">aimer, adorer, préférer, détester</span></td><td class="fr">J'adore <span class="f">le</span> hockey. · <span class="f">Les</span> loyers ont augmenté.</td></tr>
+<tr><td class="fr f">un / une / des</td><td>one countable item (or several), new in the conversation</td><td class="fr">Je cherche <span class="f">un</span> appartement. · On mange <span class="f">des</span> pâtes.</td></tr>
+<tr><td class="fr f">du / de la / de l'</td><td>an unspecified amount of something you can't count, including qualities (<span class="fr">courage, chance, patience</span>)</td><td class="fr">Il faut <span class="f">du</span> courage. · Il y a <span class="f">de la</span> neige.</td></tr></table>
+<p class="ca">Fixed activity frame: <span class="fr">faire <span class="f">du</span> ski, faire <span class="f">de la</span> musique, faire <span class="f">du</span> feu</span> (always partitive, never le/la).</p></div>
+
+<div class="card" id="b2"><h3><span class="num">2</span>Negation collapse</h3>
+<table><tr><th>Affirmative</th><th>Negative</th><th>Why</th></tr>
+<tr><td class="fr">J'ai <span class="f">une</span> voiture.</td><td class="fr">Je n'ai pas <span class="b">de</span> voiture.</td><td>un / une → de</td></tr>
+<tr><td class="fr">Il y a <span class="f">du</span> lait.</td><td class="fr">Il n'y a plus <span class="b">de</span> lait.</td><td>du / de la → de</td></tr>
+<tr><td class="fr">J'ai <span class="f">des</span> amis ici.</td><td class="fr">Je n'ai pas <span class="b">d'</span>amis ici.</td><td>des → de (d' before a vowel)</td></tr>
+<tr><td class="fr">C'est <span class="f">un</span> problème.</td><td class="fr">Ce n'est pas <span class="f">un</span> problème.</td><td><b>être</b> never collapses</td></tr>
+<tr><td class="fr">J'aime <span class="f">le</span> bruit.</td><td class="fr">Je n'aime pas <span class="f">le</span> bruit.</td><td>le / la / les never change</td></tr></table></div>
+
+<div class="card" id="b3"><h3><span class="num">3</span>ni… ni</h3>
+<p class="rule">Look at what the verb would take in the affirmative, not at <span class="fr">ni</span>. A partitive or indefinite object disappears completely. A definite one stays.</p>
+<ul class="ex"><li>Il mange <span class="f">de la</span> viande → Il ne mange ni viande ni poisson.</li><li>Elle a <span class="f">un</span> frère → Elle n'a ni frère ni sœur.</li><li>J'aime <span class="f">le</span> thé → Je n'aime ni <span class="f">le</span> thé ni <span class="f">le</span> café.</li></ul></div>
+
+<div class="card" id="b4"><h3><span class="num">4</span>Adverbs of quantity: always bare de</h3>
+<p class="rule"><span class="fr">beaucoup, trop, assez, peu, un peu, moins, plus, tant, autant, combien, suffisamment</span> + <span class="b">de</span>, no exceptions.</p>
+<ul class="ex"><li>beaucoup <span class="b">de</span> monde · trop <span class="b">de</span> travail · assez <span class="b">d'</span>argent · combien <span class="b">de</span> chambres ?</li></ul>
+<div class="trap">Only when the adverb sits right before the noun. In <span class="fr">avoir <span class="f">de l'</span>argent suffisamment pour vivre</span>, <span class="fr">suffisamment</span> goes with <span class="fr">pour vivre</span>, so <span class="fr">argent</span> keeps its normal partitive.</div></div>
+
+<div class="card" id="b5"><h3><span class="num">5</span>Nouns of quantity: two families</h3>
+<table><tr><th>Family</th><th>Result</th><th>Models</th></tr>
+<tr><td>a part of a specific whole: <span class="fr">la plupart, la moitié, la majorité, une partie, bien</span></td><td><span class="c">du / des</span> (the whole is specific, so it's job A)</td><td class="fr">la plupart <span class="c">des</span> locataires · la moitié <span class="c">du</span> temps · bien <span class="c">des</span> gens</td></tr>
+<tr><td>a measure or container: <span class="fr">un kilo, une bouteille, un verre, une tasse, un nombre, une dizaine</span></td><td><span class="b">de</span> (some unspecified stuff, job B)</td><td class="fr">un kilo <span class="b">de</span> pommes · une bouteille <span class="b">d'</span>eau · le nombre <span class="b">de</span> places</td></tr></table>
+<div class="trap">Same spelling, two jobs: <span class="fr">Il mange <span class="f">du</span> poulet</span> (partitive) = il mange une partie <span class="c">du</span> poulet (de + le poulet). And: <span class="fr">un peu <span class="b">de</span> pain</span> (adverb, 4) vs <span class="fr">une partie <span class="c">du</span> pain</span> (noun, 5).</div>
+<p class="ca">Content vs purpose: <span class="fr">une tasse <span class="b">de</span> thé</span> (full of tea) / <span class="fr">une tasse <span class="f">à</span> thé</span> (a teacup).</p></div>
+
+<div class="card" id="b6"><h3><span class="num">6</span>Adjective / participle + de</h3>
+<p class="rule"><span class="fr">plein, rempli, couvert, entouré, orné, chargé, accompagné</span> + <span class="b">de</span> for a generic content. A specific, known thing brings the article back.</p>
+<ul class="ex"><li>une rue pleine <span class="b">de</span> touristes · un jardin entouré <span class="b">d'</span>arbres · couvert <span class="b">de</span> cendre</li><li>entouré <span class="c">des</span> arbres que mon père a plantés <span class="gl">specific trees</span></li></ul></div>
+
+<div class="card" id="b7"><h3><span class="num">7</span>Fixed expressions: learn them as chunks</h3>
+<ul class="ex"><li>avoir faim · avoir besoin · avec plaisir · par hasard · sans sucre · en voiture</li><li>avoir <span class="f">le</span> droit de · avoir <span class="f">la</span> chance de · rester <span class="f">le</span> bec dans l'eau · mieux vaut tard que jamais</li></ul></div>
+
+<div class="card" id="b8"><h3><span class="num">8</span>Classifying compounds (job C)</h3>
+<ul class="ex"><li>une salle <span class="b">de</span> bain · un jeu <span class="b">de</span> rôle · un contrat <span class="b">de</span> location · une agence <span class="b">de</span> voyages · un professeur <span class="b">de</span> français</li></ul>
+<p class="rule">The second noun names a type. Nothing is being measured or pointed at, so there's no article.</p></div>
+
+<div class="card" id="b9"><h3><span class="num">9</span>Fixed prepositions contract normally</h3>
+<p class="rule">After <span class="fr">à</span> or <span class="fr">de</span> required by a verb, noun or place expression, keep the article the noun would normally have and contract it: à + le = <span class="c">au</span>, à + les = <span class="c">aux</span>.</p>
+<ul class="ex"><li>aller <span class="c">au</span> marché · avoir mal <span class="c">aux</span> dents · s'intéresser <span class="f">à la</span> politique · à côté <span class="f">de l'</span>université</li><li>🇨🇦 jouer <span class="c">au</span> hockey · aller <span class="c">au</span> dépanneur</li></ul></div>
+
+<div class="card" id="b10"><h3><span class="num">10</span>Loose ends</h3>
+<table>
+<tr><td>Partitive + artist = "some of their work"</td><td class="fr">écouter <span class="f">du</span> Mozart · lire <span class="f">du</span> Camus · 🇨🇦 écouter <span class="f">du</span> Félix Leclerc</td></tr>
+<tr><td><span class="fr">des</span> never elides; only <span class="fr">de</span> does</td><td class="fr"><span class="f">des</span> amis · <span class="f">des</span> histoires · but <span class="b">d'</span>autres amis, pas <span class="b">d'</span>amis</td></tr>
+<tr><td><span class="fr">jouer de</span> + instrument, <span class="fr">jouer à</span> + sport or game</td><td class="fr">jouer <span class="f">de la</span> guitare · jouer <span class="f">de l'</span>accordéon · jouer <span class="c">au</span> soccer</td></tr>
+<tr><td>Weather: an adjective brings <span class="fr">un</span> back</td><td class="fr">il fait froid · il fait <span class="f">du</span> vent · il fait <span class="f">un</span> froid glacial · il fait <span class="f">un</span> temps magnifique</td></tr>
+<tr><td>Plural adjective before the noun (careful style)</td><td class="fr"><span class="b">de</span> beaux paysages · <span class="b">de</span> bonnes idées (spoken French often keeps <span class="f">des</span>)</td></tr>
+</table></div>
+
+<div class="card"><h3>Habit worth keeping</h3>
+<p class="rule">When an explanation uses the word it's explaining (a <span class="fr">du</span> to explain <span class="fr">du</span>), ask which job the second one is doing. It's usually a different one.</p></div>
+</section>
+
+<!-- ===================== DRILL ===================== -->
+<section class="panel" id="drill" hidden>
+<div class="card">
+<div class="bar">
+  <label><input type="checkbox" id="classify"> Classer d'abord (pick the pattern before you answer)</label>
+  <label>Items <select id="len"><option>10</option><option selected>15</option><option>25</option></select></label>
+  <label><input type="checkbox" id="weak" checked> More items from my weak patterns</label>
+  <button class="btn primary" id="start">Nouvelle série</button>
+</div>
+<p class="ca">Type the article, or tap one. <b>∅</b> means no article. Time yourself if you like: the goal is to choose in under 3 seconds.</p>
+</div>
+<div class="card" id="stage" hidden>
+  <div class="prog" id="prog"></div>
+  <div class="q" id="q"></div>
+  <div id="famWrap" hidden><div class="prog">Which job is this?</div><div class="fam" id="fam"></div></div>
+  <div class="chips" id="chips"></div>
+  <div class="row"><input class="ans" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="du, de, ∅…"><button class="btn primary" id="check">Vérifier</button><button class="btn" id="next" hidden>Suivant →</button></div>
+  <div id="fb"></div>
+</div>
+<div class="card" id="done" hidden></div>
+</section>
+
+<!-- ===================== LOG ===================== -->
+<section class="panel" id="log" hidden>
+<div class="card">
+<h3>By pattern</h3>
+<table class="stats" id="statsTbl"></table>
+<p class="ca">Saved in this browser. The weak-pattern option in the drill uses these numbers.</p>
+</div>
+<div class="card">
+<h3>Recent errors</h3>
+<p class="ca">Copy this and paste it into the French Learning project for a review.</p>
+<textarea id="report" readonly></textarea>
+<div class="row" style="margin-top:8px"><button class="btn" id="copy">Copier</button><button class="btn" id="reset">Effacer l'historique</button></div>
+</div>
+</section>
+
+<footer>Reference 10 · rebuilt 7 Dec 2026 from the Sept 2026 session, with bucket 10 (loose ends) and bucket 11 (the de-finder) added. Grammaire progressive, Intermédiaire: chapters on articles and partitifs.</footer>
+</div>
+
+<script>
+const FAM={
+  A:{t:"Basic fork: le · un · du",b:[0,1]},
+  B:{t:"Negation or ni… ni",b:[2,3]},
+  C:{t:"Quantity word before it",b:[4,5]},
+  D:{t:"de after a noun, verb or adjective",b:[6,11]},
+  E:{t:"Label / type (salle de bain)",b:[8]},
+  F:{t:"à / fixed preposition, contraction",b:[9]},
+  G:{t:"Fixed expression or special case",b:[7,10]}
+};
+const BNAME={0:"0 · Triage",1:"1 · Basic fork",2:"2 · Negation",3:"3 · ni… ni",4:"4 · Adverb of quantity",5:"5 · Noun of quantity",6:"6 · Adjective + de",7:"7 · Fixed expression",8:"8 · Classifier (type)",9:"9 · Fixed preposition",10:"10 · Loose ends",11:"11 · de-finder"};
+const famOf=b=>Object.keys(FAM).find(k=>FAM[k].b.includes(b));
+// s: sentence with ___ ; a: accepted answers ; b: bucket ; w: why
+const ITEMS=[
+{s:"J'adore ___ café, surtout le matin.",a:["le"],b:1,w:"aimer / adorer + the whole category → le."},
+{s:"Le matin, je bois ___ café noir.",a:["du"],b:1,w:"Some coffee, a substance → partitive du."},
+{s:"Tu veux ___ café ? Je t'en fais un.",a:["un"],b:1,w:"One cup → un."},
+{s:"Je déteste ___ hiver à Calgary.",a:["l'"],b:1,w:"détester + the category → le, elided to l' before a mute h."},
+{s:"Ce matin, il y a ___ neige partout.",a:["de la"],b:1,w:"Some snow (mass, feminine) → de la."},
+{s:"Elle cherche ___ appartement près du centre.",a:["un"],b:1,w:"One countable thing, new → un."},
+{s:"___ loyers ont beaucoup augmenté cette année.",a:["les"],b:1,w:"Rents in general / known → les."},
+{s:"Je préfère ___ maisons anciennes.",a:["les"],b:1,w:"préférer + category → les."},
+{s:"Il faut ___ courage pour changer de pays.",a:["du"],b:1,w:"A quality in an unspecified amount → du."},
+{s:"Le week-end, on fait ___ ski à Banff.",a:["du"],b:1,w:"faire + activity → partitive du."},
+{s:"Je n'ai pas ___ voiture.",a:["de"],b:2,w:"Negation turns une into de."},
+{s:"Il n'y a plus ___ lait dans le frigo.",a:["de"],b:2,w:"Negation turns du into de."},
+{s:"Ce n'est pas ___ problème grave.",a:["un"],b:2,w:"After être, negation doesn't change the article."},
+{s:"Je n'aime pas ___ bruit.",a:["le"],b:2,w:"Definite articles survive negation."},
+{s:"On ne trouve jamais ___ place pour se garer ici.",a:["de"],b:2,w:"ne… jamais turns une into de."},
+{s:"Il n'a pas ___ appartement à lui.",a:["d'"],b:2,w:"Negation: un → de, elided before a vowel."},
+{s:"Ce ne sont pas ___ étudiants, ce sont des profs.",a:["des"],b:2,w:"être: no collapse, des stays."},
+{s:"Il ne mange ni ___ viande ni poisson.",a:["∅"],b:3,w:"manger takes a partitive, so with ni… ni the article disappears."},
+{s:"Je n'aime ni ___ thé ni le café.",a:["le"],b:3,w:"aimer takes le, so the article stays."},
+{s:"Elle n'a ni ___ frère ni sœur.",a:["∅"],b:3,w:"avoir un frère → ni frère: indefinite disappears."},
+{s:"Il y a beaucoup ___ monde au marché.",a:["de"],b:4,w:"Adverb of quantity → bare de."},
+{s:"J'ai trop ___ travail cette semaine.",a:["de"],b:4,w:"trop de, always."},
+{s:"Nous n'avons pas assez ___ argent pour ce loyer.",a:["d'"],b:4,w:"assez de → d' before a vowel."},
+{s:"Combien ___ chambres a l'appartement ?",a:["de"],b:4,w:"combien de, always."},
+{s:"Ajoute un peu ___ sel.",a:["de"],b:4,w:"un peu de, always."},
+{s:"La plupart ___ locataires paient le premier du mois.",a:["des"],b:5,w:"A part of a specific whole → de + les = des."},
+{s:"Il passe la moitié ___ temps au téléphone.",a:["du"],b:5,w:"la moitié + his time (specific) → du."},
+{s:"La majorité ___ Canadiens vivent près de la frontière.",a:["des"],b:5,w:"A part of a specific group → des."},
+{s:"Achète un kilo ___ pommes.",a:["de"],b:5,w:"Measure noun + unspecified stuff → bare de."},
+{s:"Je voudrais une bouteille ___ eau.",a:["d'"],b:5,w:"Container + unspecified content → d'."},
+{s:"Le nombre ___ places est limité.",a:["de"],b:5,w:"Measure noun → bare de."},
+{s:"Bien ___ gens pensent le contraire.",a:["des"],b:5,w:"bien des (exception: bien takes des, unlike beaucoup de)."},
+{s:"En été, la rue est pleine ___ touristes.",a:["de"],b:6,w:"plein de + generic content → bare de."},
+{s:"Le chalet est entouré ___ arbres.",a:["d'"],b:6,w:"entouré de + generic → d'."},
+{s:"La table était couverte ___ papiers.",a:["de"],b:6,w:"couvert de + generic → de."},
+{s:"Le parc est rempli ___ enfants le samedi.",a:["d'"],b:6,w:"rempli de + generic → d'."},
+{s:"Les locataires n'ont pas ___ droit de fumer.",a:["le"],b:7,w:"Fixed: avoir le droit de. Negation doesn't touch le."},
+{s:"J'ai ___ faim, on mange ?",a:["∅"],b:7,w:"Fixed: avoir faim, no article."},
+{s:"Je l'ai rencontré par ___ hasard.",a:["∅"],b:7,w:"Fixed: par hasard."},
+{s:"Un café sans ___ sucre, s'il vous plaît.",a:["∅"],b:7,w:"sans + generic noun → no article."},
+{s:"Il est professeur ___ français.",a:["de"],b:8,w:"Type of teacher → bare de."},
+{s:"Il faut signer un contrat ___ location.",a:["de"],b:8,w:"Type of contract (a rental contract) → bare de."},
+{s:"La salle ___ bain est petite.",a:["de"],b:8,w:"Compound name → bare de."},
+{s:"J'ai oublié ma carte ___ crédit.",a:["de"],b:8,w:"Type of card → bare de."},
+{s:"Le samedi, je vais ___ marché.",a:["au"],b:9,w:"aller à + le marché → au."},
+{s:"J'ai mal ___ dents.",a:["aux"],b:9,w:"avoir mal à + les dents → aux."},
+{s:"Mon fils joue ___ hockey tous les dimanches.",a:["au"],b:9,w:"jouer à + sport → au. 🇨🇦"},
+{s:"Je m'intéresse ___ politique canadienne.",a:["à la"],b:9,w:"s'intéresser à + la politique → à la."},
+{s:"Le studio est à côté ___ université.",a:["de l'"],b:9,w:"à côté de + l'université (specific) → de l'."},
+{s:"Ce soir, on écoute ___ Félix Leclerc.",a:["du"],b:10,w:"Partitive + artist = some of his music → du. 🇨🇦"},
+{s:"Ma fille joue ___ guitare.",a:["de la"],b:10,w:"jouer de + instrument, full article → de la."},
+{s:"Il joue ___ accordéon depuis dix ans.",a:["de l'"],b:10,w:"jouer de + l'accordéon → de l', not d'."},
+{s:"Il fait ___ vent aujourd'hui.",a:["du"],b:10,w:"Weather with faire + noun → du vent."},
+{s:"Il fait ___ temps magnifique.",a:["un"],b:10,w:"Adjective on the weather noun brings un back."},
+{s:"Il raconte toujours ___ histoires drôles.",a:["des"],b:10,w:"des never elides: des histoires, not d'histoires."},
+{s:"J'ai ___ amis à Montréal.",a:["des"],b:10,w:"des never elides."},
+{s:"Tu as ___ autres questions ?",a:["d'"],b:10,w:"des + autres → d'autres (plural adjective before the noun)."},
+{s:"On a vu ___ beaux paysages en Gaspésie.",a:["de","des"],b:10,w:"Plural adjective before the noun → de in careful style (des is common when speaking)."},
+{s:"Quel est le montant ___ loyer ?",a:["du"],b:11,w:"The amount of THE rent (specific) → de + le → du. Your 7 Dec error."},
+{s:"Quelle est la date ___ visite ?",a:["de la"],b:11,w:"The date of THE visit → de la."},
+{s:"Le propriétaire ___ appartement habite au-dessus.",a:["de l'"],b:11,w:"The owner of THE apartment → de l'."},
+{s:"Le loyer est payable le premier ___ mois.",a:["du"],b:11,w:"The first of THE month → du. 🇨🇦 the usual Canadian rent date."},
+{s:"Les charges ___ immeuble sont-elles comprises ?",a:["de l'"],b:11,w:"The building's charges (specific building) → de l'."},
+{s:"J'ai besoin ___ argent pour la caution.",a:["d'"],b:11,w:"Some money: de + de l'argent → d'. The preposition swallows the partitive."},
+{s:"J'ai besoin ___ argent que je t'ai prêté.",a:["de l'"],b:11,w:"THE money I lent you (specific) → de l'."},
+{s:"Il se plaint souvent ___ voisins du dessus.",a:["des"],b:11,w:"About THE upstairs neighbours → de + les → des."},
+{s:"Le studio est près ___ gare.",a:["de la"],b:11,w:"Near THE station → de la."},
+{s:"Elle s'occupe ___ enfants de sa sœur.",a:["des"],b:11,w:"THE children of her sister → des."},
+{s:"Nous manquons ___ temps.",a:["de"],b:11,w:"Some time: de + du temps → de."},
+{s:"La couleur ___ murs ne me plaît pas.",a:["des"],b:11,w:"THE walls (of this room) → des."},
+{s:"Quelle est la durée ___ bail ?",a:["du"],b:11,w:"The length of THE lease → du. 🇨🇦 bail = lease."},
+{s:"Il parle souvent ___ problèmes, mais jamais de solutions.",a:["de"],b:11,w:"Problems in general (some problems) → de + des → de."}
+];
+const CHIPS=["le","la","l'","les","un","une","du","de la","de l'","des","de","d'","au","aux","à la","∅"];
+const K="ref10-articles-v1";
+const store={get(){try{return JSON.parse(localStorage.getItem(K))||{h:[]}}catch(e){return{h:[]}}},set(v){try{localStorage.setItem(K,JSON.stringify(v))}catch(e){}}};
+let st=store.get();
+const norm=x=>x.toLowerCase().replace(/[’`]/g,"'").replace(/\s+/g," ").trim().replace(/^(ø|0|-|—|x|rien|none|)$/,"∅").replace(/ '/g,"'");
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+
+// tabs
+document.querySelectorAll("nav.tabs button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("nav.tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));
+  document.querySelectorAll("section.panel").forEach(p=>p.hidden=p.id!==b.dataset.tab);
+  if(b.dataset.tab==="log")renderLog();
+});
+document.querySelectorAll('a[href^="#b"]').forEach(a=>a.onclick=e=>{e.preventDefault();document.querySelector(a.getAttribute("href")).scrollIntoView({behavior:"smooth",block:"start"})});
+
+function acc(b){const h=st.h.filter(x=>x.b===b);if(!h.length)return null;const r=h.slice(-12);return r.filter(x=>x.ok).length/r.length}
+function pick(n,weak){
+  let pool=ITEMS.map((it,i)=>{let w=1;if(weak){const a=acc(it.b);w=a===null?1.5:1+3*(1-a);}return{i,w,k:Math.random()**(1/w)}});
+  pool.sort((a,b)=>b.k-a.k);return pool.slice(0,n).map(p=>p.i);
+}
+let run=null;
+$("start").onclick=()=>{run={q:pick(+$("len").value,$("weak").checked),i:0,ok:0,t0:0,fam:null};$("done").hidden=true;$("stage").hidden=false;show()};
+function show(){
+  const it=ITEMS[run.q[run.i]];run.fam=null;run.answered=false;run.t0=Date.now();
+  $("prog").textContent=`${run.i+1} / ${run.q.length}`;
+  $("q").innerHTML=esc(it.s).replace("___",'<span class="slot" id="slot">?</span>');
+  $("fb").innerHTML="";$("ans").value="";$("ans").disabled=false;$("check").hidden=false;$("next").hidden=true;
+  const cl=$("classify").checked;$("famWrap").hidden=!cl;
+  $("fam").innerHTML=Object.keys(FAM).map(k=>`<button data-f="${k}">${FAM[k].t}</button>`).join("");
+  $("fam").querySelectorAll("button").forEach(b=>b.onclick=()=>{if(run.answered)return;run.fam=b.dataset.f;$("fam").querySelectorAll("button").forEach(x=>x.classList.toggle("sel",x===b));$("ans").focus()});
+  $("chips").innerHTML=CHIPS.map(c=>`<button class="chip">${c}</button>`).join("");
+  $("chips").querySelectorAll(".chip").forEach(c=>c.onclick=()=>{if(run.answered)return;$("ans").value=c.textContent;check()});
+  $("ans").focus();
+}
+function check(){
+  if(run.answered)return;const it=ITEMS[run.q[run.i]];if(!$("ans").value.trim())return;const v=norm($("ans").value);
+  if($("classify").checked&&!run.fam){$("fb").innerHTML='<div class="fb no">Pick the job first.</div>';return}
+  run.answered=true;const ok=it.a.map(norm).includes(v);const secs=((Date.now()-run.t0)/1000).toFixed(1);
+  const fright=famOf(it.b);const famOk=run.fam?run.fam===fright:null;
+  if(ok)run.ok++;
+  st.h.push({i:run.q[run.i],b:it.b,ok,v,f:run.fam,fo:famOk,s:+secs,d:new Date().toISOString().slice(0,10)});
+  if(st.h.length>600)st.h=st.h.slice(-600);store.set(st);
+  $("slot").textContent=it.a[0];
+  if(run.fam)$("fam").querySelectorAll("button").forEach(b=>{if(b.dataset.f===fright)b.classList.add("right");else if(b.dataset.f===run.fam)b.classList.add("wrong")});
+  $("fb").innerHTML=`<div class="fb ${ok?"ok":"no"}"><b>${ok?"Juste":"Non : "+esc(it.a.join(" / "))}</b>${ok?"":` (you wrote <i>${esc(v)}</i>)`} · <span class="prog">${secs}s</span>
+  <div class="why"><b>${BNAME[it.b]}.</b> ${esc(it.w)} <a href="#b${it.b}" data-go="b${it.b}">See the pattern</a></div></div>`;
+  $("fb").querySelector("[data-go]").onclick=e=>{e.preventDefault();document.querySelector('[data-tab=ref]').click();setTimeout(()=>$(e.target.dataset.go).scrollIntoView({block:"start"}),30)};
+  $("ans").disabled=true;$("check").hidden=true;$("next").hidden=false;$("next").focus();
+}
+$("check").onclick=check;
+$("ans").addEventListener("keydown",e=>{if(e.key==="Enter")check()});
+$("next").onclick=()=>{run.i++;if(run.i>=run.q.length)finish();else show()};
+function finish(){
+  $("stage").hidden=true;const d=$("done");d.hidden=false;
+  const mine=st.h.slice(-run.q.length);const miss={};mine.filter(x=>!x.ok).forEach(x=>miss[x.b]=(miss[x.b]||0)+1);
+  const top=Object.entries(miss).sort((a,b)=>b[1]-a[1]).slice(0,3);
+  const avg=(mine.reduce((s,x)=>s+x.s,0)/mine.length).toFixed(1);
+  d.innerHTML=`<h3>${run.ok} / ${run.q.length} · ${avg}s per item</h3>`+(top.length?`<p class="rule">Patterns to look at: ${top.map(([b,n])=>`<a href="#b${b}">${BNAME[b]}</a> (${n})`).join(", ")}.</p>`:`<p class="rule">No errors. Next time, aim for under 3 seconds per item.</p>`)+`<button class="btn primary" onclick="document.getElementById('start').click()">Encore</button>`;
+  d.querySelectorAll('a[href^="#b"]').forEach(a=>a.onclick=e=>{e.preventDefault();document.querySelector('[data-tab=ref]').click();setTimeout(()=>document.querySelector(a.getAttribute("href")).scrollIntoView({block:"start"}),30)});
+}
+function renderLog(){
+  let rows='<tr><th>Pattern</th><th class="n">Tries</th><th>Last 12</th><th class="n">Avg s</th></tr>';
+  Object.keys(BNAME).map(Number).filter(b=>b>0).forEach(b=>{const h=st.h.filter(x=>x.b===b);const a=acc(b);const s=h.length?(h.slice(-12).reduce((t,x)=>t+x.s,0)/Math.min(h.length,12)).toFixed(1):"–";
+    const cls=a===null?"":a<.6?"lo":a<.85?"mid":"";rows+=`<tr><td>${BNAME[b]}</td><td class="n">${h.length}</td><td>${a===null?"–":`<div class="meter"><i class="${cls}" style="width:${Math.round(a*100)}%"></i></div>`}</td><td class="n">${s}</td></tr>`});
+  $("statsTbl").innerHTML=rows;
+  const errs=st.h.filter(x=>!x.ok||x.fo===false).slice(-30);
+  $("report").value="Ref 10 drill, recent errors\n"+errs.map(x=>{const it=ITEMS[x.i];return `${x.d} [${BNAME[x.b]}] ${it.s.replace("___","["+x.v+" → "+it.a[0]+"]")}${x.fo===false?" (wrong job picked)":""}`}).join("\n");
+}
+$("copy").onclick=()=>{$("report").select();navigator.clipboard?.writeText($("report").value)};
+$("reset").onclick=()=>{if(st.h.length&&confirm("Clear the drill history in this browser?")){st={h:[]};store.set(st);renderLog()}};
+</script>
+</body>
+</html>

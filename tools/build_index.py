@@ -23,7 +23,7 @@ SECTIONS = [
     ("Writing (EE)", ["08", "16", "17", "13", "06", "20"]),
     ("Listening (CO)", ["05"]),
     ("Reading (CE)", ["12", "14"]),
-    ("Grammar", ["01", "02", "03", "07", "15", "R1", "R2", "R3"]),
+    ("Grammar", ["01", "02", "03", "07", "10", "15", "R1", "R2", "R3"]),
     ("Vocabulary", ["V1", "V2", "V3"]),
     ("Reports", ["M1"]),
 ]
@@ -54,6 +54,7 @@ CARDS = {
     "02": ("Master Comparison Tables", "Every tense side by side for spotting differences."),
     "03": ("10 Essential Irregular Verbs", "Full cards for the ten highest-frequency irregulars, plus the loose-family mutation table."),
     "07": ("Tense Shifts — Discours indirect & si-clauses", "Backshift table, the three si-pairs and their cousins, depuis, the subjonctif anti-shift, EN→FR traps."),
+    "10": ("Article Decision Reference", "Three triage questions, the de-finder (du loyer vs besoin d'argent), eleven patterns, and a mixed drill that tracks your weak patterns."),
     "15": ("Word Order Lab", "Stack pronouns, two verbs, compound tense, negation, se-verbs and questions; watch each word move."),
     "R1": ("Carte de révision — grammar roadmap", "33 topic stations on 8 lines across Easy French, Practice Makes Perfect and Grammaire progressive."),
     "R2": ("Faire, mettre & co. — les verbes-outils", "Light-verb locutions, causative faire, the mise/prise/remise nouns, Canadian variants, TEF chunks and drills."),
