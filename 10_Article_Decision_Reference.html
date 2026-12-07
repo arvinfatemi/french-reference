@@ -131,6 +131,7 @@ a{color:var(--blue)}
 <li>le prix <span class="b">d'</span>un studio <span class="gl">any studio (de + un stays)</span> / le prix <span class="c">du</span> studio <span class="gl">this studio</span></li>
 </ul>
 <div class="trap"><b>Your error, 7 Dec:</b> <span class="fr">le montant <span class="x">de</span> loyer</span>. You heard "amount of rent" and reached for bare <span class="fr">de</span> (job B or C). But the ad is about one specific rent, "<u>the</u> amount of <u>the</u> rent", so it's job A: <span class="fr">de + le loyer → <span class="c">du</span> loyer</span>. Same in <span class="fr">le premier <span class="c">du</span> mois</span>, <span class="fr">les charges <span class="f">de l'</span>immeuble</span>, <span class="fr">la fin <span class="c">du</span> bail</span>.</div>
+<div class="trap"><b>Order matters before a vowel:</b> shorten first, then merge. <span class="fr">le immeuble → l'immeuble</span>, and <span class="fr">de</span> can't merge with <span class="fr">l'</span>, so it stays <span class="fr"><span class="f">de l'</span>immeuble</span>. Never <span class="fr"><span class="x">du immeuble</span></span> → <span class="fr"><span class="x">d'immeuble</span></span>. Same with à: <span class="fr"><span class="f">à l'</span>école</span>, never <span class="fr"><span class="x">au école</span></span>. <span class="fr">du / au</span> only exist before a consonant.</div>
 <div class="tip"><b>Fast check:</b> if the noun after <span class="fr">de</span> would have <span class="fr">le/la/les</span> on its own (<span class="fr">le loyer, la visite, les voisins</span>), keep that article and contract it. If it would have <span class="fr">du/des/un peu de</span> on its own (<span class="fr">de l'argent, des touristes</span>), drop it and write <span class="b">de</span>.</div>
 </div>
 
@@ -321,6 +322,8 @@ const ITEMS=[
 {s:"Il se plaint souvent ___ voisins du dessus.",a:["des"],b:11,w:"About THE upstairs neighbours → de + les → des."},
 {s:"Le studio est près ___ gare.",a:["de la"],b:11,w:"Near THE station → de la."},
 {s:"Elle s'occupe ___ enfants de sa sœur.",a:["des"],b:11,w:"THE children of her sister → des."},
+{s:"Le propriétaire ___ immeuble est sympa.",a:["de l'"],b:11,w:"THE building: le immeuble → l'immeuble first, then de + l' stays de l'. Never du → d'."},
+{s:"Les enfants vont ___ école à pied.",a:["à l'"],b:9,w:"aller à + l'école: shorten first (l'), so à l', never au."},
 {s:"Nous manquons ___ temps.",a:["de"],b:11,w:"Some time: de + du temps → de."},
 {s:"La couleur ___ murs ne me plaît pas.",a:["des"],b:11,w:"THE walls (of this room) → des."},
 {s:"Quelle est la durée ___ bail ?",a:["du"],b:11,w:"The length of THE lease → du. 🇨🇦 bail = lease."},
